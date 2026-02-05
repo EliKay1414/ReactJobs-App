@@ -4,7 +4,7 @@ import {
   createRoutesFromElements,
   RouterProvider,
 } from 'react-router';
-import MainLayout from './layouts/MainLayout';
+import MainLayout from '../layouts/MainLayout';
 import HomePage from './pages/HomePage';
 import JobsPage from './pages/JobsPage';
 import NotFoundPage from './pages/NotFoundPage';

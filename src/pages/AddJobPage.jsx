@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { toast } from 'react-toastify';
 
 const AddJobPage = ({ addJobSubmit }) => {
@@ -14,6 +14,7 @@ const AddJobPage = ({ addJobSubmit }) => {
   const [contactPhone, setContactPhone] = useState('');
 
   const navigate = useNavigate();
+
 
   const submitForm = (e) => {
     e.preventDefault();
@@ -36,7 +37,7 @@ const AddJobPage = ({ addJobSubmit }) => {
 
     toast.success('Job Added Successfully');
 
-    return navigate('/jobs');
+   navigate({ to: '/jobs' });
   };
 
   return (

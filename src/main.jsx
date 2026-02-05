@@ -1,10 +1,17 @@
-import React from 'react';
+import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client';
-import App from './App.jsx';
+import { RouterProvider, createRouter } from '@tanstack/react-router';
 import './index.css';
 
+// Import the generated route tree
+import { routeTree } from './routeTree.gen'
+
+// Create a new router instance
+const router = createRouter({ routeTree })
+
+
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+  <StrictMode>
+   <RouterProvider router={router} />
+  </StrictMode>
 );

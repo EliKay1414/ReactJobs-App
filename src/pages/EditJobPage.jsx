@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useParams, useLoaderData, useNavigate } from 'react-router';
+import { Route } from '../routes/edit-job/$jobId';
 import { toast } from 'react-toastify';
 
 const EditJobPage = ({ updateJobSubmit }) => {
-  const job = useLoaderData();
+ const job = Route.useLoaderData();
   const [title, setTitle] = useState(job.title);
   const [type, setType] = useState(job.type);
   const [location, setLocation] = useState(job.location);
@@ -16,8 +16,8 @@ const EditJobPage = ({ updateJobSubmit }) => {
   const [contactEmail, setContactEmail] = useState(job.company.contactEmail);
   const [contactPhone, setContactPhone] = useState(job.company.contactPhone);
 
-  const navigate = useNavigate();
-  const { id } = useParams();
+  const navigate = Route.useNavigate();
+  const { jobId: id } = Route.useParams();
 
   const submitForm = (e) => {
     e.preventDefault();
@@ -105,7 +105,7 @@ const EditJobPage = ({ updateJobSubmit }) => {
                 placeholder='Add any job duties, expectations, requirements, etc'
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-              ></textarea>
+              />
             </div>
 
             <div className='mb-4'>
