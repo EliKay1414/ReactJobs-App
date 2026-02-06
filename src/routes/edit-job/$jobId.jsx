@@ -7,6 +7,6 @@ export const Route = createFileRoute('/edit-job/$jobId')({
 
 function RouteComponent() {
   return <>
-
+    <EditJobPage/>
   </>
 }

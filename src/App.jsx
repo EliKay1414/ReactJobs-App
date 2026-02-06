@@ -1,10 +1,5 @@
-import {
-  Route,
-  createBrowserRouter,
-  createRoutesFromElements,
-  RouterProvider,
-} from 'react-router';
-import MainLayout from '../layouts/MainLayout';
+import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+import MainLayout from './layouts/MainLayout';
 import HomePage from './pages/HomePage';
 import JobsPage from './pages/JobsPage';
 import NotFoundPage from './pages/NotFoundPage';
