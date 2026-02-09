@@ -1,26 +1,91 @@
-import { Link } from '@tanstack/react-router';
-import { Route } from '../routes/jobs/$jobId';
+import { Link, useNavigate } from '@tanstack/react-router';
+// import { Route } from '../routes/jobs/$jobId';
+import { useEffect, useState } from 'react';
 import { FaArrowLeft, FaMapMarker } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 
- const JobPage = ({ deleteJob }) => {
- const navigate = Route.useNavigate();
- const { jobId: id } = Route.useParams();
- const job = Route.useLoaderData();
+const JobPage = ({ jobId }) => {
+  const [job, setJob] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
-   const onDeleteClick = (jobId) => {
+
+  // Delete job function that makes a DELETE request to the API
+  const deleteJob = async () => {
+    const res = await fetch(`/api/jobs/${jobId}`, {
+      method: 'DELETE',
+    });
+    return;
+  };
+
+  // Fetch job data using fetch API
+
+
+
+ useEffect(() => {
+  const fetchJob = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch(`/api/jobs/${jobId}`);
+        if (!res.ok) {
+          throw new Error('Failed to fetch job data');
+        }
+        const data = await res.json();
+        setJob(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchJob();
+  }, [jobId]);
+
+
+
+
+
+
+  // Handle delete button click with confirmation
+  const onDeleteClick = () => {
     const confirm = window.confirm(
       'Are you sure you want to delete this listing?'
     );
-
     if (!confirm) return;
-
-    deleteJob(jobId);
-
+    deleteJob();
     toast.success('Job deleted successfully');
-
     navigate({ to: '/jobs' });
   };
+
+
+
+  if (loading) {
+    return (
+      <div className='container m-auto py-6 px-6'>
+        The page is loading...
+
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className='container m-auto py-6 px-6'>
+        Failed to load job data. Please try again later.
+      </div>
+    );
+  }
+
+
+  if (!job) {
+    return (
+      <div className='container m-auto py-6 px-6'>
+        Job not found.
+      </div>
+    );
+  }
 
   return (
     <>
@@ -91,8 +156,8 @@ import { toast } from 'react-toastify';
               <div className='bg-white p-6 rounded-lg shadow-md mt-6'>
                 <h3 className='text-xl font-bold mb-6'>Manage Job</h3>
                 <Link
-                   to="/edit-job/$jobId"
-                   params={{ jobId: job.id }}
+                  to="/edit-job/$jobId"
+                  params={{ jobId: job.id }}
                   className='bg-indigo-500 hover:bg-indigo-600 text-white text-center font-bold py-2 px-4 rounded-full w-full focus:outline-none focus:shadow-outline mt-4 block'
                 >
                   Edit Job
@@ -112,10 +177,6 @@ import { toast } from 'react-toastify';
   );
 };
 
-const jobLoader = async ({ params }) => {
-  const res = await fetch(`/api/jobs/${params.id}`);
-  const data = await res.json();
-  return data;
-};
 
-export { JobPage as default, jobLoader };
+
+export default JobPage;

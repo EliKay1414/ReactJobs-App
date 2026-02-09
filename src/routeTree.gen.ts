@@ -9,17 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AddJobRouteImport } from './routes/add-job'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JobsIndexRouteImport } from './routes/jobs/index'
+import { Route as AddJobIndexRouteImport } from './routes/add-job/index'
 import { Route as JobsJobIdRouteImport } from './routes/jobs/$jobId'
 import { Route as EditJobJobIdRouteImport } from './routes/edit-job/$jobId'
 
-const AddJobRoute = AddJobRouteImport.update({
-  id: '/add-job',
-  path: '/add-job',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -28,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const JobsIndexRoute = JobsIndexRouteImport.update({
   id: '/jobs/',
   path: '/jobs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AddJobIndexRoute = AddJobIndexRouteImport.update({
+  id: '/add-job/',
+  path: '/add-job/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JobsJobIdRoute = JobsJobIdRouteImport.update({
@@ -43,57 +43,50 @@ const EditJobJobIdRoute = EditJobJobIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/add-job': typeof AddJobRoute
   '/edit-job/$jobId': typeof EditJobJobIdRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
+  '/add-job/': typeof AddJobIndexRoute
   '/jobs/': typeof JobsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/add-job': typeof AddJobRoute
   '/edit-job/$jobId': typeof EditJobJobIdRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
+  '/add-job': typeof AddJobIndexRoute
   '/jobs': typeof JobsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/add-job': typeof AddJobRoute
   '/edit-job/$jobId': typeof EditJobJobIdRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
+  '/add-job/': typeof AddJobIndexRoute
   '/jobs/': typeof JobsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/add-job' | '/edit-job/$jobId' | '/jobs/$jobId' | '/jobs/'
+  fullPaths: '/' | '/edit-job/$jobId' | '/jobs/$jobId' | '/add-job/' | '/jobs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/add-job' | '/edit-job/$jobId' | '/jobs/$jobId' | '/jobs'
+  to: '/' | '/edit-job/$jobId' | '/jobs/$jobId' | '/add-job' | '/jobs'
   id:
     | '__root__'
     | '/'
-    | '/add-job'
     | '/edit-job/$jobId'
     | '/jobs/$jobId'
+    | '/add-job/'
     | '/jobs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AddJobRoute: typeof AddJobRoute
   EditJobJobIdRoute: typeof EditJobJobIdRoute
   JobsJobIdRoute: typeof JobsJobIdRoute
+  AddJobIndexRoute: typeof AddJobIndexRoute
   JobsIndexRoute: typeof JobsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/add-job': {
-      id: '/add-job'
-      path: '/add-job'
-      fullPath: '/add-job'
-      preLoaderRoute: typeof AddJobRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -106,6 +99,13 @@ declare module '@tanstack/react-router' {
       path: '/jobs'
       fullPath: '/jobs/'
       preLoaderRoute: typeof JobsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/add-job/': {
+      id: '/add-job/'
+      path: '/add-job'
+      fullPath: '/add-job/'
+      preLoaderRoute: typeof AddJobIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jobs/$jobId': {
@@ -127,9 +127,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AddJobRoute: AddJobRoute,
   EditJobJobIdRoute: EditJobJobIdRoute,
   JobsJobIdRoute: JobsJobIdRoute,
+  AddJobIndexRoute: AddJobIndexRoute,
   JobsIndexRoute: JobsIndexRoute,
 }
 export const routeTree = rootRouteImport

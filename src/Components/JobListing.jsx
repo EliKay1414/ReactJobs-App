@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FaMapMarker } from 'react-icons/fa';
-import { Link } from 'react-router';
+import { Link } from '@tanstack/react-router';
 
 const JobListing = ({ job }) => {
   const [showFullDescription, setShowFullDescription] = useState(false);
