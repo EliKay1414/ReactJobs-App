@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import HomeCards from '../Components/HomeCards'
-import Hero from '../Components/Hero';
-import JobListings from '../Components/JobListings';
+import HomeCards from '../components/HomeCards.js'
+import Hero from '../components/Hero.js';
+import JobListings from '../components/JobListings.js';
 
 
 export const Route = createFileRoute('/')({

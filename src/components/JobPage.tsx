@@ -3,13 +3,14 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { FaArrowLeft, FaMapMarker } from 'react-icons/fa';
 import { toast } from 'react-toastify';
+import type { Job } from '../types/job.js'
+
 
 const JobPage = ({ jobId }) => {
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
-
 
   // Delete job function that makes a DELETE request to the API
   const deleteJob = async () => {
@@ -20,9 +21,6 @@ const JobPage = ({ jobId }) => {
   };
 
   // Fetch job data using fetch API
-
-
-
  useEffect(() => {
   const fetchJob = async () => {
       try {
@@ -33,8 +31,8 @@ const JobPage = ({ jobId }) => {
         }
         const data = await res.json();
         setJob(data);
-      } catch (err) {
-        setError(err.message);
+      } catch (error) {
+        setError(error.message);
       } finally {
         setLoading(false);
       }
@@ -42,11 +40,6 @@ const JobPage = ({ jobId }) => {
 
     fetchJob();
   }, [jobId]);
-
-
-
-
-
 
   // Handle delete button click with confirmation
   const onDeleteClick = () => {
@@ -127,8 +120,6 @@ const JobPage = ({ jobId }) => {
                 <p className='mb-4'>{job.salary} / Year</p>
               </div>
             </main>
-
-            {/* <!-- Sidebar --> */}
             <aside>
               <div className='bg-white p-6 rounded-lg shadow-md'>
                 <h3 className='text-xl font-bold mb-6'>Company Info</h3>
@@ -162,8 +153,7 @@ const JobPage = ({ jobId }) => {
                 >
                   Edit Job
                 </Link>
-                <button
-                  onClick={() => onDeleteClick(job.id)}
+                <button onClick={() => onDeleteClick(job.id)}
                   className='bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full w-full focus:outline-none focus:shadow-outline mt-4 block'
                 >
                   Delete Job
@@ -176,7 +166,4 @@ const JobPage = ({ jobId }) => {
     </>
   );
 };
-
-
-
 export default JobPage;

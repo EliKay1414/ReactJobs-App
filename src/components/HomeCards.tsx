@@ -1,5 +1,7 @@
  import { Link } from '@tanstack/react-router';
- import Card from './Cards.jsx';
+ import Card from './Cards.js';
+ import type { Job } from '../types/job.js'
+
 
 const HomeCards = () => {
   return (

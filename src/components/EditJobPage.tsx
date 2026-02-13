@@ -1,28 +1,35 @@
-import {useState} from 'react';
-import {useNavigate} from '@tanstack/react-router';
-import {toast} from 'react-toastify';
+import { useState } from 'react';
+import { useNavigate } from '@tanstack/react-router';
+import { toast } from 'react-toastify'; // Ensure this type exists and includes: id, title, type, location, description, salary, company (name, description, contactEmail, contactPhone)
+import type { Job } from '../types/job.js';
 
-const EditJobPage = ({job}) => {
-  const [title, setTitle] = useState (job.title);
-  const [type, setType] = useState (job.type);
-  const [location, setLocation] = useState (job.location);
-  const [description, setDescription] = useState (job.description);
-  const [salary, setSalary] = useState (job.salary);
-  const [companyName, setCompanyName] = useState (job.company.name);
-  const [companyDescription, setCompanyDescription] = useState (
+// 1. Define Props Type
+interface EditJobPageProps {
+  job: Job;
+}
+
+const EditJobPage = ({ job }: EditJobPageProps) => {
+  // TypeScript now knows the shape of 'job'
+  const [title, setTitle] = useState(job.title);
+  const [type, setType] = useState(job.type);
+  const [location, setLocation] = useState(job.location);
+  const [description, setDescription] = useState(job.description);
+  const [salary, setSalary] = useState(job.salary);
+  const [companyName, setCompanyName] = useState(job.company.name);
+  const [companyDescription, setCompanyDescription] = useState(
     job.company.description
   );
-  const [contactEmail, setContactEmail] = useState (job.company.contactEmail);
-  const [contactPhone, setContactPhone] = useState (job.company.contactPhone);
+  const [contactEmail, setContactEmail] = useState(job.company.contactEmail);
+  const [contactPhone, setContactPhone] = useState(job.company.contactPhone);
 
-  const navigate = useNavigate ();
+  const navigate = useNavigate();
 
+  // 2. Type the form event
+  const submitForm = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-  const submitForm = e => {
-    e.preventDefault ();
-
-    const updatedJob = {
-      // id,
+    const updatedJob: Job = {
+      ...job, // Keep original ID and other fields
       title,
       type,
       location,
@@ -36,21 +43,28 @@ const EditJobPage = ({job}) => {
       },
     };
 
-    const updateJob = async () => {
-      const res = await fetch (`/api/jobs/${job.id}`, {
+    try {
+      const res = await fetch(`/api/jobs/${job.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify (job),
+        body: JSON.stringify(updatedJob),
       });
-      return;
-    };
-    toast.success ('Job Updated Successfully');
-    return navigate (`/jobs/${job.id}`);
-  };
+      if (!res.ok) {
+        throw new Error('Failed to update job');
+      }
+      toast.success('Job has been updated successfully');
 
-  console.log (job.id);
+      // 3. Ensure this matches your route configuration
+      return navigate({ to: `/jobs/${job.id}` });
+    } catch (error) {
+      // 4. Handle error typing
+      console.error(error);
+      toast.error('Error updating job');
+      // Do not throw a new Error inside catch unless you want to crash the app
+    }
+  };
 
   return (
     <section className="bg-indigo-50">

@@ -1,8 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { useParams } from '@tanstack/react-router'
-import  EditJobPage  from '../../components/EditJobPage'
+import { createFileRoute,  useParams } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-
 
 
 export const Route = createFileRoute('/edit-job/$jobId')({
@@ -26,23 +23,20 @@ function RouteComponent() {
         }
         const data = await res.json();
         setJob(data);
-      } catch (err) {
-        setError(err.message);
+      } catch (error) {
+        setError(error.message);
       } finally {
         setLoading(false);
       }
     };
-
     fetchJob();
   }, [jobId]);
 
-  console.log('Job data:', job);
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
   if (!job) return <p>No job found.</p>;
 
   return <>
-  <p>This id {jobId}</p>
-    <EditJobPage job={job} />
+
   </>
 }

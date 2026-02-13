@@ -8,7 +8,7 @@ const Hero = ({title = "Become a React Dev", subtitle = "Find the React job that
       >
         <div className="text-center">
           <h1
-            class="text-4xl font-extrabold text-white sm:text-5xl md:text-6xl"
+            className="text-4xl font-extrabold text-white sm:text-5xl md:text-6xl"
           >
             {title}
           </h1>
